@@ -127,8 +127,10 @@ how to deliver it, routed by the phone's country code:
 - **Autofill:** OTP message formatted for iOS one-time-code autofill, Android SMS
   Retriever (app hash) and web OTP (`@domain #code`).
 - **India DLT:** the OTP message text must match the approved template exactly.
-  Proposed template: `{#var#} is your infiniBliss verification code. Do not share it with anyone. {#var#}`
-  (first variable = code, second = Android app hash for autofill).
+  Template (one variable, the code): `{#var#} is your infiniBliss verification code. Do not share it with anyone. - INFTSM`
+  In MSG91 the same text uses `##OTP##` in place of `{#var#}`. iOS autofill works
+  with this; Android one-tap autofill (app hash) can be added with a second
+  template later.
 - **Recommended start:** MSG91 for everything (India SMS + WhatsApp/international
   SMS for the 10% outside India), so there is one provider, one dashboard, one
   bill. Add Twilio later only if delivery or price in some country is poor.
