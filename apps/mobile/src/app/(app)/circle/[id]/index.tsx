@@ -23,6 +23,7 @@ import {
   timeLabel,
   type CircleKind,
   type Message,
+  uniqueSuffix,
 } from "@/lib/circles";
 import { isModOrAdmin, useMe } from "@/lib/me";
 import { supabase } from "@/lib/supabase";
@@ -101,7 +102,7 @@ export default function Chat() {
   useEffect(() => {
     if (!id) return;
     const channel = supabase
-      .channel(`circle:${id}`)
+      .channel(`circle:${id}:${uniqueSuffix()}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "messages", filter: `circle_id=eq.${id}` },

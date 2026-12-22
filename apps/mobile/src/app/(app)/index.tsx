@@ -4,7 +4,7 @@ import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Avatar, BrandMark, Button, Chip, ErrorText } from "@/components/ui";
-import { avatarColor, friendlyError, timeLabel, type InboxRow } from "@/lib/circles";
+import { avatarColor, friendlyError, timeLabel, uniqueSuffix, type InboxRow } from "@/lib/circles";
 import { isStaff, useMe } from "@/lib/me";
 import { supabase } from "@/lib/supabase";
 import { colors } from "@/lib/theme";
@@ -44,7 +44,7 @@ export default function Inbox() {
       timer.current = setTimeout(load, 400);
     };
     const channel = supabase
-      .channel(`inbox:${me.id}`)
+      .channel(`inbox:${me.id}:${uniqueSuffix()}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, kick)
       .on("postgres_changes", { event: "*", schema: "public", table: "circle_members", filter: `account_id=eq.${me.id}` }, kick)
       .subscribe();

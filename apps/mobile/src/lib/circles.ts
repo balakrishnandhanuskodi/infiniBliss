@@ -69,3 +69,12 @@ export function avatarColor(key: string): string {
   return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
 }
 export const initial = (name: string) => (name.trim()[0] ?? "•").toUpperCase();
+
+/**
+ * supabase.channel(name) returns an existing channel with the same name, and
+ * removal is asynchronous; a screen that remounts quickly would get the old,
+ * already-subscribed channel and crash when adding listeners. A unique suffix
+ * gives every mount its own channel.
+ */
+let channelSeq = 0;
+export const uniqueSuffix = () => `${Date.now().toString(36)}${(channelSeq++).toString(36)}`;
