@@ -127,7 +127,7 @@ how to deliver it, routed by the phone's country code:
 - **Autofill:** OTP message formatted for iOS one-time-code autofill, Android SMS
   Retriever (app hash) and web OTP (`@domain #code`).
 - **India DLT:** the OTP message text must match the approved template exactly.
-  Template (one variable, the code): `{#var#} is your infiniBliss verification code. Do not share it with anyone. - INFTSM`
+  Template (one variable, the code): `{#var#} is your infiniBliss verification code. Do not share it with anyone. - infinitheism`
   In MSG91 the same text uses `##OTP##` in place of `{#var#}`. iOS autofill works
   with this; Android one-tap autofill (app hash) can be added with a second
   template later.
