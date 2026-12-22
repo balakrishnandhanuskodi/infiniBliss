@@ -1,5 +1,7 @@
 # iOS setup checklist
 
+See also: [launch-checklist.md](launch-checklist.md) for items that must be done before going live.
+
 App stack: Expo (React Native) + EAS (Expo's cloud build service) + Supabase.
 **No Mac is required**: EAS builds and signs the iOS app in the cloud.
 
