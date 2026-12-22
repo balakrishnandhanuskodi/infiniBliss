@@ -5,11 +5,17 @@
 // Required secrets (Edge Functions -> Secrets):
 //   SEND_SMS_HOOK_SECRET  from Authentication -> Hooks (format "v1,whsec_...")
 //   MSG91_AUTH_KEY        MSG91 auth key
-//   MSG91_TEMPLATE_ID     MSG91 SendOTP template ID (sender INFTSM, DLT-linked)
+//   MSG91_TEMPLATE_ID     MSG91 SMS template ID (sender INFTSM, verified by DLT),
+//                         from MSG91 -> SMS -> Templates, "Template ID" column
 // Optional:
+//   MSG91_OTP_VAR         name of the template variable that holds the code,
+//                         e.g. "var1" for a template written with ##var1##. Default "var1".
 //   ALLOWED_COUNTRY_CODES comma-separated dial codes allowed to receive OTP,
 //                         e.g. "91,1,44,971,65,61". Default "91".
-//   OTP_EXPIRY_MINUTES    passed to MSG91 for its own records. Default "5".
+//   MSG91_API_BASE        override for local tests only. Default "https://control.msg91.com".
+//
+// Sends through MSG91's Flow API: the template's variable is filled with the
+// Supabase-generated code, so the SMS text always matches the DLT template.
 
 import { Webhook } from "npm:standardwebhooks@1.0.0";
 
@@ -64,19 +70,20 @@ Deno.serve(async (req) => {
     return hookError(400, "Phone login is not available in this country yet. Please use email.");
   }
 
-  // 3. Deliver via MSG91 SendOTP with our own code.
-  const url = new URL("https://control.msg91.com/api/v5/otp");
-  url.searchParams.set("template_id", templateId);
-  url.searchParams.set("mobile", phone);
-  url.searchParams.set("otp", otp);
-  url.searchParams.set("otp_expiry", Deno.env.get("OTP_EXPIRY_MINUTES") ?? "5");
+  // 3. Deliver via MSG91 Flow, filling the template variable with our code.
+  const base = Deno.env.get("MSG91_API_BASE") ?? "https://control.msg91.com";
+  const otpVar = Deno.env.get("MSG91_OTP_VAR") ?? "var1";
 
   let res: Response;
   try {
-    res = await fetch(url, {
+    res = await fetch(`${base}/api/v5/flow`, {
       method: "POST",
-      headers: { authkey: authKey, "Content-Type": "application/json" },
-      body: "{}",
+      headers: { authkey: authKey, "Content-Type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        template_id: templateId,
+        short_url: "0",
+        recipients: [{ mobiles: phone, [otpVar]: otp }],
+      }),
     });
   } catch (e) {
     console.error("send-sms: MSG91 unreachable", e);

@@ -107,7 +107,7 @@ Everyone signs up as `seeker`. **Only Admins** grant `rm`, `moderator` or `admin
 User base: about **90% India, 10% other countries**.
 
 **Who owns the OTP (recommended):** Supabase Auth generates and verifies the code;
-MSG91 only delivers it (SendOTP / SMS API with our code + DLT template; WhatsApp
+MSG91 only delivers it (Flow API with our code in the DLT template's variable; WhatsApp
 outside India). We do **not** use the MSG91 OTP Widget, which would verify OTPs
 itself and force a second, custom login bridge into Supabase.
 
@@ -128,7 +128,10 @@ how to deliver it, routed by the phone's country code:
   Retriever (app hash) and web OTP (`@domain #code`).
 - **India DLT:** the OTP message text must match the approved template exactly.
   Template (one variable, the code): `{#var#} is your infiniBliss verification code. Do not share it with anyone. - infinitheism`
-  In MSG91 the same text uses `##OTP##` in place of `{#var#}`. iOS autofill works
+  In MSG91 the same text uses `##var1##` in place of `{#var#}`; the send-sms
+  function fills it via MSG91's Flow API (`MSG91_OTP_VAR`, default `var1`).
+  Until it is approved, the existing DLT-verified template
+  `infinitheism_portal_login_v1` can be used for testing. iOS autofill works
   with this; Android one-tap autofill (app hash) can be added with a second
   template later.
 - **Recommended start:** MSG91 for everything (India SMS + WhatsApp/international
