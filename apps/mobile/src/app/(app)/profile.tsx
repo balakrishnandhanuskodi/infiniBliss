@@ -1,80 +1,53 @@
-import { Redirect } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { router } from "expo-router";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
-import { BrandMark, Button, ErrorText, Field, Heading, Screen } from "@/components/ui";
+import { Button, ErrorText, Field, Screen, TopBar } from "@/components/ui";
 import { formatAccountNumber } from "@/lib/accountNumber";
 import { useAuth } from "@/lib/auth";
+import { ROLE_LABEL, useMe } from "@/lib/me";
 import { supabase } from "@/lib/supabase";
 import { colors } from "@/lib/theme";
 
-type Me = {
-  account_number: string;
-  role: "seeker" | "rm" | "moderator" | "admin";
-  display_name: string;
-};
-
-const ROLE_LABEL: Record<Me["role"], string> = {
-  seeker: "Seeker",
-  rm: "Relationship Manager",
-  moderator: "Moderator",
-  admin: "Admin",
-};
-
 export default function Profile() {
   const { session } = useAuth();
-  const userId = session?.user.id;
-  const [me, setMe] = useState<Me | null>(null);
+  const { me, error: loadError, refresh } = useMe();
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    if (!userId) return;
-    const [{ data: acct, error: e1 }, { data: prof, error: e2 }] = await Promise.all([
-      supabase.from("accounts").select("account_number, role").eq("id", userId).single(),
-      supabase.from("profiles").select("display_name").eq("account_id", userId).single(),
-    ]);
-    if (e1 || e2 || !acct) {
-      setError((e1 ?? e2)?.message ?? "Could not load your account.");
-      return;
-    }
-    setMe({ ...acct, display_name: prof?.display_name ?? "" });
-    setName(prof?.display_name ?? "");
-  }, [userId]);
-
   useEffect(() => {
-    load();
-  }, [load]);
+    if (me) setName(me.display_name);
+  }, [me]);
+
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
   async function saveName() {
-    if (!userId) return;
+    if (!me) return;
     setSaving(true);
     setError(null);
     const { error } = await supabase
       .from("profiles")
       .update({ display_name: name.trim(), updated_at: new Date().toISOString() })
-      .eq("account_id", userId);
+      .eq("account_id", me.id);
     setSaving(false);
     if (error) setError(error.message);
-    else setMe((m) => (m ? { ...m, display_name: name.trim() } : m));
+    else await refresh();
   }
-
-  if (!session) return <Redirect href="/sign-in" />;
 
   if (!me) {
     return (
       <Screen>
-        {error ? <ErrorText>{error}</ErrorText> : <ActivityIndicator color={colors.ink} />}
-        {error ? <Button label="Sign out" variant="ghost" onPress={() => supabase.auth.signOut()} /> : null}
+        <TopBar title="Profile" onBack={back} />
+        {loadError ? <ErrorText>{loadError}</ErrorText> : <ActivityIndicator color={colors.ink} />}
+        {loadError ? <Button label="Sign out" variant="ghost" onPress={() => supabase.auth.signOut()} /> : null}
       </Screen>
     );
   }
 
   return (
     <Screen>
-      <BrandMark />
-      <Heading eyebrow="Your space" title={me.display_name || "Welcome"} />
+      <TopBar title="Profile" onBack={back} />
 
       <View style={s.card}>
         <Text style={s.label}>Account Number</Text>
@@ -92,14 +65,11 @@ export default function Profile() {
         <Field value={name} onChangeText={setName} placeholder="Your name" maxLength={80} />
       </View>
       <ErrorText>{error}</ErrorText>
-      <Button
-        label="Save"
-        onPress={saveName}
-        loading={saving}
-        disabled={name.trim() === me.display_name}
-      />
+      <Button label="Save" onPress={saveName} loading={saving} disabled={name.trim() === me.display_name} />
 
-      <Text style={s.phone}>Signed in as {session?.user.phone ? `+${session.user.phone}` : session?.user.email}</Text>
+      <Text style={s.phone}>
+        Signed in as {session?.user.phone ? `+${session.user.phone}` : session?.user.email}
+      </Text>
       <Button label="Sign out" variant="ghost" onPress={() => supabase.auth.signOut()} />
     </Screen>
   );

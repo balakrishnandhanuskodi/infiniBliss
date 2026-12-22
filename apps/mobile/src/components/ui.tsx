@@ -130,3 +130,87 @@ export const styles = StyleSheet.create({
   buttonText: { color: "#fff", fontSize: 16, fontWeight: "700" },
   error: { color: colors.danger, fontSize: 14 },
 });
+
+/** Simple header row: back link, title, optional right-hand action. */
+export function TopBar({
+  title,
+  subtitle,
+  onBack,
+  right,
+}: {
+  title: string;
+  subtitle?: string;
+  onBack?: () => void;
+  right?: ReactNode;
+}) {
+  return (
+    <View style={bar.row}>
+      {onBack ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={onBack} hitSlop={12} style={bar.back}>
+          <Text style={bar.backText}>‹</Text>
+        </Pressable>
+      ) : null}
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Text style={bar.title} numberOfLines={1}>
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text style={bar.subtitle} numberOfLines={1}>
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      {right}
+    </View>
+  );
+}
+
+export function Avatar({ name, color, size = 44 }: { name: string; color: string; size?: number }) {
+  return (
+    <View style={[bar.avatar, { width: size, height: size, borderRadius: size / 2, backgroundColor: color }]}>
+      <Text style={[bar.avatarText, { fontSize: size * 0.42 }]}>{(name.trim()[0] ?? "•").toUpperCase()}</Text>
+    </View>
+  );
+}
+
+export function Chip({ label, active, onPress }: { label: string; active?: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!active }}
+      onPress={onPress}
+      style={[bar.chip, active && bar.chipActive]}
+    >
+      <Text style={[bar.chipText, active && { color: "#fff" }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function LinkButton({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={8}>
+      <Text style={bar.link}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const bar = StyleSheet.create({
+  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 },
+  back: { width: 32, height: 44, justifyContent: "center" },
+  backText: { fontSize: 34, color: colors.ink, lineHeight: 38 },
+  title: { color: colors.ink, fontSize: 20, fontWeight: "700" },
+  subtitle: { color: colors.muted, fontSize: 13 },
+  avatar: { alignItems: "center", justifyContent: "center" },
+  avatarText: { color: "#fff", fontWeight: "700" },
+  chip: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.line,
+  },
+  chipActive: { backgroundColor: colors.ink, borderColor: colors.ink },
+  chipText: { color: colors.ink, fontWeight: "600", fontSize: 14 },
+  link: { color: colors.indigo, fontWeight: "700", fontSize: 15 },
+});

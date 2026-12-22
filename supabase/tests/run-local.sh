@@ -7,4 +7,4 @@ createdb "$db"
 trap 'dropdb "$db"' EXIT
 psql -q -v ON_ERROR_STOP=1 -d "$db" -f "$here/supabase_stub.sql"
 for f in "$here"/../migrations/*.sql; do psql -q -v ON_ERROR_STOP=1 -d "$db" -f "$f"; done
-psql -v ON_ERROR_STOP=1 -d "$db" -f "$here/identity_test.sql"
+for t in identity circles; do psql -v ON_ERROR_STOP=1 -d "$db" -f "$here/${t}_test.sql"; done
