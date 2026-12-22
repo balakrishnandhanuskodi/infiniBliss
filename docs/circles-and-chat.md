@@ -18,3 +18,15 @@ Migration: `supabase/migrations/20261222000000_circles_chat.sql` · tests: `supa
 ## Not in v1 (planned)
 Photos/voice/files, reactions and replies, editing messages, push notifications ("Bliss Notifications"),
 one-to-one chat, circle photo, archiving circles from the app, search.
+
+## Joining: ideas under review (waiting on current-workflow input)
+Today: join code, or a host adds by Account Number. Options discussed:
+1. **Automatic circles:** RM Connect created on RM assignment; program/batch circles from registrations; rule-based "smart" circles (city, program completed).
+2. **Gathering mode:** one-tap join for people at an in-person satsang (nearby detection or a short rotating "satsang word"); can record attendance.
+3. **Discover and request:** browse open circles; host approves requests.
+4. **Vouch for a friend:** a member invites a contact as a guest until the host accepts.
+5. **Joining with intention:** show circle guidelines and confirm before entering.
+6. **WhatsApp-style:** add by mobile number (incl. people not yet signed up), invite link, QR code. Links and QR need a web domain and the store build.
+
+Inputs needed: where program registrations live today, how RMs are assigned to seekers,
+how circles/batches/groups are formed and run today (WhatsApp groups?), and who manages them.
