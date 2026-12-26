@@ -1,8 +1,8 @@
-# infiniBliss – RM Community Platform: Functional Spec (v0.1, draft)
+# infiniBliss – RM Community Platform: Functional Spec (v0.2)
 
 Source: *infiniBliss – proposed approach* (Word document, 23 Dec 2026) + decisions confirmed the same day.
 Builds on [identity-and-accounts.md](identity-and-accounts.md) and [circles-and-chat.md](circles-and-chat.md).
-Status: **for review – nothing in this document is implemented yet.**
+Status: **agreed for build (26 Dec 2026)** – defaults for Q2–Q10 accepted; Q1 (scale) still open. Not implemented yet.
 
 ## 1. What we are building
 A **community + relationship management** app, not a WhatsApp copy. Three independent pillars on one central identity:
@@ -46,7 +46,7 @@ Plus **1-to-1 chat** (RM ↔ own seekers), **Admin** (users, RMs, programs, tran
 | Maintain programs master, map participation | ✅ | view own contacts' participation | – | open |
 | Private RM notes and tags | – | ✅ own | – | – |
 | Create group | ✅ | ✅ | – | open |
-| Add members to a group | ✅ anyone | own contacts (see Q2) | per group setting | open |
+| Add members to a group | ✅ anyone | own contacts only (D17) | per group setting | open |
 | Post in a group | per group setting | per group setting | per group setting | open |
 | Remove any message / member in a group | ✅ | in groups they admin | – | open |
 | 1-to-1 chat | ✅ | own contacts | own RM only | open |
@@ -155,16 +155,21 @@ Users (search, add, assign RM, deactivate/suspend), RM management (counts, activ
 | TC11 | "Only admins can send" group | Member's send rejected server-side |
 | TC12 | Broadcast to "program X participants" | Only the RM's own contacts in program X receive it |
 
-## 12. Open questions (to fold into v0.2)
-| # | Question | Proposed default |
-|---|---|---|
-| Q1 | "30 now, 100 later": RMs or seekers? Largest expected group size? | – |
-| Q2 | When an RM creates a group, may they add only **their own contacts**, or seekers of other RMs too? | Own contacts only; Admin creates cross-RM groups |
-| Q3 | "Account Number can shutter in display": show it **only on the profile page**, and hide it everywhere else? | Yes |
-| Q4 | What does a seeker see in the RM list at registration: name only, or name + photo + city? | Name + photo |
-| Q5 | Keep the **"I'm not sure"** option that sends new seekers to an Admin queue? | Yes |
-| Q6 | Programs master fields: name, category, start/end date, year, location, online/offline – anything else? | As listed |
-| Q7 | Invites at launch: start with **share link** (free, no approvals), add SMS/WATI/email in Phase 4? | Yes |
-| Q8 | Can a seeker leave an RM-created group themselves? Mute it? | Leave: yes; mute: yes |
-| Q9 | Broadcast replies: can a recipient reply (goes to 1-to-1 chat with their RM) or is it read-only? | Reply into 1-to-1 chat |
-| Q10 | Does Admin also broadcast to everyone (organisation announcements)? | Yes, Admin to all |
+## 12. Decisions added in v0.2 (defaults accepted 26 Dec 2026)
+| # | Decision |
+|---|---|
+| D17 | RMs add **only their own contacts** to their groups; cross-RM groups are created by Admin. |
+| D18 | Account Number shown **only on the profile page**; hidden from member lists and elsewhere. |
+| D19 | RM list at registration shows **name + photo**. |
+| D20 | **"I'm not sure"** option at registration sends the seeker to an Admin allocation queue. |
+| D21 | Programs master fields: name, category, start date, end date, year, location, online/offline. |
+| D22 | Invites at launch by **share link**; SMS / WATI / email invites in Phase 4. |
+| D23 | Seekers can **leave** and **mute** groups. |
+| D24 | Replies to a broadcast go into the seeker's **1-to-1 chat with their RM**. |
+| D25 | Admin can **broadcast to everyone** (organisation announcements). |
+
+## 13. Still open
+| # | Question |
+|---|---|
+| Q1 | "30 now, 100 later": RMs or seekers? Largest expected group size? |
+| D14 | Moderator scope and permissions (revisit later). |
