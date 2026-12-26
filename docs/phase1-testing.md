@@ -12,7 +12,7 @@ where id = (select id from auth.users where phone = '919962077899');
 
 ## 3. Get the app
 ```bash
-cd ~/infiniBliss && git pull && cd apps/mobile && npx expo start
+cd ~/Development/infiniBliss && git pull && cd apps/mobile && npx expo start
 ```
 Optional: set `EXPO_PUBLIC_APP_LINK=<store or download link>` in `apps/mobile/.env` so invites include it.
 
