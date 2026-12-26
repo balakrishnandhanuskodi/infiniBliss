@@ -4,7 +4,6 @@ import { FlatList, Platform, Pressable, Share, StyleSheet, Text, View } from "re
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Avatar, Button, ErrorText, Field, LinkButton, TopBar } from "@/components/ui";
-import { formatAccountNumber } from "@/lib/accountNumber";
 import { avatarColor, confirm, friendlyError, FORMER_MEMBER } from "@/lib/circles";
 import { isModOrAdmin, isStaff, useMe } from "@/lib/me";
 import { supabase } from "@/lib/supabase";
@@ -147,7 +146,6 @@ export default function Members() {
                   </Text>
                   <Text style={s.meta}>
                     {item.role === "host" ? "Host" : "Member"}
-                    {item.account_number ? ` · ${formatAccountNumber(item.account_number)}` : ""}
                   </Text>
                 </View>
                 {self || (canManage && item.role !== "host") ? (

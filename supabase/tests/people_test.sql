@@ -126,11 +126,19 @@ exception when insufficient_privilege then null; end $$;
 -- Admin: sees everyone, the "not sure" queue, and the review request
 select set_config('request.jwt.claim.sub', '20000000-0000-0000-0000-0000000000ad', false);
 select count(*) = 3 as admin_sees_all from public.people;
-select count(*) = 1 as admin_queue from public.people_overview where rm_id is null;
+select count(*) = 1 as admin_queue from public.people_overview where needs_rm;
 select count(*) = 1 as admin_sees_review from public.ownership_reviews;
 select count(*) = 1 as queue_assigned from (select public.admin_set_rm(id, '20000000-0000-0000-0000-00000000000a')
   from public.people_overview where rm_id is null) x;
-select count(*) = 0 as queue_empty from public.people_overview where rm_id is null;
+select count(*) = 0 as queue_empty from public.people_overview where needs_rm;
+-- someone made staff no longer counts as needing an RM
+reset role;
+insert into auth.users (id, phone) values ('20000000-0000-0000-0000-000000000005', '919855555555');
+update public.accounts set role = 'rm' where id = '20000000-0000-0000-0000-000000000005';
+insert into public.people (mobile, full_name, status, account_id) values ('919855555555', 'New RM', 'registered', '20000000-0000-0000-0000-000000000005');
+set role authenticated;
+select set_config('request.jwt.claim.sub', '20000000-0000-0000-0000-0000000000ad', false);
+select count(*) = 0 as staff_not_in_queue from public.people_overview where needs_rm;
 
 -- TC06: transfer needs a reason; history kept; access follows the new RM
 do $$ begin

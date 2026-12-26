@@ -3,13 +3,13 @@
 One-time setup before go-live (spec decision D10). Everything is done in the Supabase dashboard; no tools needed.
 
 ## Before you start
-1. **Every RM has signed in to the app once** with their own mobile number, and an Admin has made them an RM:
-   ```sql
-   update public.accounts set role = 'rm'
-   where id = (select id from auth.users where phone = '91XXXXXXXXXX');
-   ```
-   (RMs are matched by their mobile number, so this must exist first.)
-2. **Programs exist** (Table Editor → `programs` → Insert row): name, category, start/end date, year, location, mode.
+1. **Every RM has signed in to the app once** with their own mobile number and been made an RM.
+   In the app: they sign in, enter their name, choose **"I'm not sure"**; an Admin then opens
+   **Admin → Needs RM → their name → Role → Relationship Manager**.
+   (Or in SQL: `select admin_set_role(id, 'rm') from auth.users where phone = '91XXXXXXXXXX';` run as an Admin,
+   or `update public.accounts set role = 'rm' where id = (select id from auth.users where phone = '91XXXXXXXXXX');` in the SQL Editor.)
+   RMs are matched by their mobile number, so this must exist first.
+2. **Programs exist** (in the app: **Admin → Programs → Add program**; or Table Editor → `programs`).
    The import matches program names exactly (case doesn't matter).
 
 ## The CSV

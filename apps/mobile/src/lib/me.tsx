@@ -14,23 +14,37 @@ export const ROLE_LABEL: Record<Role, string> = {
 
 export type Me = { id: string; account_number: string; role: Role; display_name: string };
 
-type MeState = { me: Me | null; error: string | null; refresh: () => Promise<void> };
+/** From my_registration_state(): where the signed-in person stands with their RM. */
+export type Registration = {
+  needs_onboarding: boolean;
+  person_id: string | null;
+  rm_id: string | null;
+  rm_name: string | null;
+  rm_avatar: string | null;
+  awaiting_rm: boolean;
+};
 
-const MeContext = createContext<MeState>({ me: null, error: null, refresh: async () => {} });
+type MeState = { me: Me | null; reg: Registration | null; error: string | null; refresh: () => Promise<void> };
+
+const MeContext = createContext<MeState>({ me: null, reg: null, error: null, refresh: async () => {} });
 
 /** The signed-in person's account + profile, loaded once for all app screens. */
 export function MeProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
   const userId = session?.user.id;
   const [me, setMe] = useState<Me | null>(null);
+  const [reg, setReg] = useState<Registration | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     if (!userId) return;
-    const [{ data: acct, error: e1 }, { data: prof, error: e2 }] = await Promise.all([
+    const [{ data: acct, error: e1 }, { data: prof, error: e2 }, { data: state }] = await Promise.all([
       supabase.from("accounts").select("account_number, role").eq("id", userId).single(),
       supabase.from("profiles").select("display_name").eq("account_id", userId).single(),
+      supabase.rpc("my_registration_state"),
     ]);
+    // Older databases without Phase 1 simply have no registration state.
+    setReg((state as Registration | null) ?? null);
     if (e1 || e2 || !acct) {
       setError((e1 ?? e2)?.message ?? "Could not load your account.");
       return;
@@ -43,7 +57,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
     refresh();
   }, [refresh]);
 
-  return <MeContext.Provider value={{ me, error, refresh }}>{children}</MeContext.Provider>;
+  return <MeContext.Provider value={{ me, reg, error, refresh }}>{children}</MeContext.Provider>;
 }
 
 export const useMe = () => useContext(MeContext);

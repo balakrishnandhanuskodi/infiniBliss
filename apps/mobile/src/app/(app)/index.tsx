@@ -13,7 +13,7 @@ const FILTERS = ["All", "Unread", "Circles", "RM Connect"] as const;
 type Filter = (typeof FILTERS)[number];
 
 export default function Inbox() {
-  const { me } = useMe();
+  const { me, reg } = useMe();
   const [rows, setRows] = useState<InboxRow[] | null>(null);
   const [filter, setFilter] = useState<Filter>("All");
   const [refreshing, setRefreshing] = useState(false);
@@ -93,6 +93,18 @@ export default function Inbox() {
           </Pressable>
         </View>
 
+        {me?.role === "rm" || me?.role === "admin" ? (
+          <View style={s.shortcuts}>
+            {me.role === "rm" ? <Shortcut label="My contacts" onPress={() => router.push("/contacts")} /> : null}
+            {me.role === "admin" ? <Shortcut label="Admin" onPress={() => router.push("/admin")} /> : null}
+          </View>
+        ) : me?.role === "seeker" && reg && (reg.rm_name || reg.awaiting_rm) ? (
+          <View style={s.rmCard}>
+            <Text style={s.rmLabel}>Your Relationship Manager</Text>
+            <Text style={s.rmName}>{reg.rm_name ?? "We're connecting you with an RM"}</Text>
+          </View>
+        ) : null}
+
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips} style={{ flexGrow: 0 }}>
           {FILTERS.map((f) => (
             <Chip
@@ -145,6 +157,15 @@ export default function Inbox() {
   );
 }
 
+function Shortcut({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.shortcut, pressed && { opacity: 0.7 }]}>
+      <Text style={s.shortcutText}>{label}</Text>
+      <Text style={s.shortcutArrow}>›</Text>
+    </Pressable>
+  );
+}
+
 function Row({ row }: { row: InboxRow }) {
   const preview = row.last_at
     ? row.last_deleted
@@ -189,6 +210,23 @@ const s = StyleSheet.create({
   eyebrow: { color: colors.indigo, fontWeight: "700", fontSize: 13 },
   title: { color: colors.ink, fontSize: 24, fontWeight: "700" },
   chips: { gap: 8, paddingVertical: 2 },
+  shortcuts: { flexDirection: "row", gap: 8 },
+  shortcut: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.card,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  shortcutText: { flex: 1, color: colors.ink, fontSize: 15, fontWeight: "700" },
+  shortcutArrow: { color: colors.muted, fontSize: 20 },
+  rmCard: { backgroundColor: colors.indigoSoft, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, gap: 2 },
+  rmLabel: { color: colors.indigo, fontSize: 12, fontWeight: "700" },
+  rmName: { color: colors.ink, fontSize: 15, fontWeight: "600" },
   row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12 },
   rowTop: { flexDirection: "row", alignItems: "center", gap: 8 },
   rowName: { flex: 1, color: colors.ink, fontSize: 16, fontWeight: "700" },

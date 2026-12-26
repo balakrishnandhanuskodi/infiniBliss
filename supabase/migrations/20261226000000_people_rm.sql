@@ -173,10 +173,14 @@ create view public.people_overview with (security_invoker = true) as
   select p.id, p.full_name, p.mobile, p.email, p.city, p.status, p.source,
          p.account_id, p.created_at,
          a.rm_id, a.assigned_at,
-         rp.display_name as rm_name
+         rp.display_name as rm_name,
+         acc.role as account_role,
+         -- Seekers (or people not signed up yet) without an RM: the Admin allocation queue.
+         (a.rm_id is null and coalesce(acc.role, 'seeker') = 'seeker') as needs_rm
   from public.people p
   left join public.rm_assignments a on a.person_id = p.id and a.ended_at is null
-  left join public.profiles rp on rp.account_id = a.rm_id;
+  left join public.profiles rp on rp.account_id = a.rm_id
+  left join public.accounts acc on acc.id = p.account_id;
 
 -- ---------------------------------------------------------------------------
 -- RM actions
