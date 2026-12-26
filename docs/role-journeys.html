@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>infiniBliss role journeys</title>
+<meta name="claude:search" content="Screen-by-screen journey map for a community messaging app with three roles: seeker, relationship manager and admin. Shows each role's first touch point as a row of screens, then every screen in order with what can be created, edited or deleted, and a permissions matrix. Like a user-flow diagram combined with a CRUD table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F2,#101114);--card:light-dark(#fff,#1a1b20);--ink:light-dark(#111214,#f2f1ed);--mute:light-dark(#696a6e,#a3a4a9);--line:light-dark(rgba(17,18,20,.1),rgba(255,255,255,.12));--ind:light-dark(#4F46E5,#8b85ff);--indS:light-dark(#EEECFF,#24224a);--cor:light-dark(#C2410C,#fb923c);--corS:light-dark(#FFF1E6,#3a2414);--hero:light-dark(#111214,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800}
+h3{font-size:19px;margin:0}
+p{margin:0 0 12px;max-width:70ch}
+.hero{background:var(--hero);color:#f2f1ed}
+.hero p{color:#c9c9cc}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-block:12px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding-inline:max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.lanes{display:grid;gap:14px;margin-top:24px}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;background:#1c1d22;border-radius:18px;padding:14px}
+.who b{display:block;font-size:17px;color:#fff}.who span{font-size:13px;color:#a3a4a9}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.st{background:#2a2b31;color:#f2f1ed;border-radius:12px;padding:8px 11px;font-size:14px;font-weight:600;display:flex;gap:7px;align-items:center}
+.st i{font-style:normal;font-size:12px;font-weight:700;color:#8b85ff}
+.st.out{background:transparent;border:1px dashed #55565c;color:#c9c9cc}
+.st.gap{background:#3a2414;color:#ffd7b8}
+.st.end{background:#4F46E5;color:#fff}.st.end i{color:#dcd9ff}
+.ar{color:#6d6e74;font-size:14px}
+.alt{grid-column:2;font-size:13px;color:#ffb37a;margin-top:-6px}
+@media(max-width:640px){.lane{grid-template-columns:1fr}.alt{grid-column:1}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:13px;color:#c9c9cc}
+.legend span{display:flex;gap:6px;align-items:center}.legend em{width:14px;height:14px;border-radius:4px;display:inline-block}
+.flow{display:grid;gap:10px;margin-top:18px}
+.scr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;align-items:start}
+.id{font-weight:800;font-size:22px;color:var(--ind)}
+.scr h3{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.scr p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.a{font-size:13px;font-weight:600;padding:3px 9px;border-radius:8px;background:var(--indS);color:var(--ind)}
+.a.d{background:var(--corS);color:var(--cor)}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.t-b{background:var(--indS);color:var(--ind)}.t-p{background:var(--line);color:var(--mute)}.t-g{background:var(--corS);color:var(--cor)}
+.next{font-size:13px;color:var(--mute);text-align:right;max-width:170px}
+@media(max-width:640px){.scr{grid-template-columns:44px minmax(0,1fr)}.next{grid-column:2;text-align:left;max-width:none}.id{font-size:18px}}
+.scroll{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700;background:var(--bg)}
+td.name{font-weight:600;min-width:170px}
+.c{display:inline-block;font-weight:800;font-size:13px;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;margin:0 2px 2px 0;background:var(--indS);color:var(--ind)}
+.c.x{background:var(--corS);color:var(--cor)}
+td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.dec{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.q b{display:block;margin-bottom:4px}.q p{color:var(--mute);font-size:15px;margin:0 0 8px}
+.q .rec{color:var(--ink);font-size:15px}.q .rec::before{content:"Recommend: ";font-weight:700;color:var(--ind)}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Three roles, three front doors</h1>
+<p>Each role's first touch point, screen by screen, as the app works today. The seeker paths are smooth. The RM's first visit goes through the seeker welcome screen, and that is the confusing part (decision 1 below).</p>
+<div class="lanes" id="lanes"></div>
+<div class="legend"><span><em style="background:#2a2b31"></em>App screen</span><span><em style="border:1px dashed #55565c"></em>Outside the app</span><span><em style="background:#3a2414"></em>Confusing today</span><span><em style="background:#4F46E5"></em>Where they land</span></div>
+</div></header>
+<nav class="nav"><a href="#seeker">Seeker journey</a><a href="#rm">RM journey</a><a href="#admin">Admin journey</a><a href="#matrix">Create / edit / delete matrix</a><a href="#decisions">Decisions needed</a></nav>
+
+<section class="band" id="seeker"><div class="in">
+<h2>Seeker journey</h2>
+<p>Everyone signs in with their mobile number and a one-time code. What a seeker sees next depends on whether an RM added them first.</p>
+<div class="flow" data-role="seeker"></div>
+</div></section>
+
+<section class="band" id="rm" style="background:var(--card)"><div class="in">
+<h2>RM journey</h2>
+<p>An RM's world is their own contacts: add, invite, note, tag, then talk with them in groups (and later 1:1 and broadcasts).</p>
+<div class="flow" data-role="rm"></div>
+</div></section>
+
+<section class="band" id="admin"><div class="in">
+<h2>Admin journey</h2>
+<p>Admin sees everyone, decides who is with which RM, keeps the programs list and makes people RMs.</p>
+<div class="flow" data-role="admin"></div>
+</div></section>
+
+<section class="band" id="matrix" style="background:var(--card)"><div class="in">
+<h2>Who can create, view, edit and delete what</h2>
+<p><span class="c">C</span>create <span class="c">V</span>view <span class="c">E</span>edit <span class="c">D</span>delete. <span class="c x">!</span> marks a gap where nobody can do something today. Rows marked Phase 2 or 3 are planned.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Seeker</th><th>RM</th><th>Admin</th></tr></thead><tbody id="mx"></tbody></table></div>
+</div></section>
+
+<section class="band" id="decisions"><div class="in">
+<h2>Seven decisions before we continue</h2>
+<p>These are the gaps the journeys exposed. Each has my recommendation; your yes or no on each settles the flow.</p>
+<div class="dec" id="dec"></div>
+<p class="note" style="margin-top:18px">Source: the app as built on branch claude/zen-brahmagupta-2lgaur, 26 Dec 2026, and docs/rm-community-spec.md v0.2. Moderator is left out on purpose (scope still open).</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lanes=[
+ {who:'Seeker',sub:'added by an RM',steps:[['out','','Invite by SMS / WhatsApp / link'],['out','','Install app'],['','C1','Mobile number'],['','C2','One-time code'],['end','S3','Home, RM already set']]},
+ {who:'Seeker',sub:'finds the app alone',steps:[['out','','Install app'],['','C1','Mobile number'],['','C2','One-time code'],['','S2','Name + choose RM or “not sure”'],['end','S3','Home']]},
+ {who:'RM',sub:'new staff member',steps:[['','C1','Mobile number'],['','C2','One-time code'],['gap','S2','Seeker welcome: picks “not sure”'],['gap','','Waits for Admin to change role'],['end','R1','Home + My contacts']],alt:'Proposed: Admin adds the RM by mobile first, so they land on R1 straight after the code.'},
+ {who:'Admin',sub:'first admin only',steps:[['out','','Role set once in Supabase'],['','C1','Mobile number'],['','C2','One-time code'],['','A1','Home'],['end','A2','Admin: people']]}
+];
+document.getElementById('lanes').innerHTML=lanes.map(l=>`<div class="lane"><div class="who"><b>${l.who}</b><span>${l.sub}</span></div><div class="steps">${l.steps.map(([k,i,t])=>`<span class="st ${k}">${i?`<i>${i}</i>`:''}${esc(t)}</span>`).join('<span class="ar">→</span>')}</div>${l.alt?`<div class="alt">${esc(l.alt)}</div>`:''}</div>`).join('');
+
+const S={b:['t-b','Built'],p2:['t-p','Phase 2'],p3:['t-p','Phase 3'],p4:['t-p','Phase 4'],g:['t-g','Gap']};
+const flows={
+ seeker:[
+  ['C1','Sign in: mobile number','Email is the backup option. Same screen for every role.',[],'b','→ C2'],
+  ['C2','Enter one-time code','Code by SMS, valid 11 minutes.',[],'b','New seeker → S2, known → S3'],
+  ['S2','Welcome: name and RM','Only for people nobody added yet. Lists active RMs (name + photo) and “I’m not sure”, which sends them to the Admin queue.',['C: own person record','C: choose RM (once)'],'b','→ S3'],
+  ['S3','Home','Card “Your Relationship Manager” (or “connecting you”), then groups with unread counts.',['V: groups','Join group with code (v1)'],'b','→ S4, C4'],
+  ['S4','Group chat','Messages appear live. Who may post will follow the group’s settings (Phase 2).',['C: message','D: own message'],'b','→ S5'],
+  ['S5','Group info','Members by name only. Mute arrives in Phase 2.',['Leave group'],'b','← S4'],
+  ['S6','Chat with my RM','Private 1:1 with their own RM. No seeker-to-seeker chat.',['C: message','D: own message'],'p2',''],
+  ['S7','Announcements','RM and Admin broadcasts; replying opens S6.',['V: broadcast','Reply → S6'],'p3',''],
+  ['C4','Profile','Account Number is shown only here. Name and photo editable.',['E: name, photo','Sign out','D: own account (gap)'],'b','']
+ ],
+ rm:[
+  ['R1','Home','Same as a seeker’s home, plus the My contacts button.',['V: groups'],'b','→ R2'],
+  ['R2','My contacts','Only their own contacts. Search, filter by Invited, Registered or tag.',['V: own contacts'],'b','→ R3, R4'],
+  ['R3','Add contact','Name and mobile required. If another RM owns the number: “already registered with another RM”, no name shown, with Ask Admin to review.',['C: contact','C: review request'],'b','→ R4'],
+  ['R4','Contact details','Send invite (share sheet), private tags and notes, programs attended. Name, email and city editable until the person joins.',['E: details until joined','C/D: tags on contact','C/D: notes','D: contact (gap)'],'b','← R2'],
+  ['R5','New group','Today: name + join code. Phase 2: image, category, settings (who can post, edit info, add members) and members picked from own contacts.',['C: group','E: name, description'],'p2','→ R6'],
+  ['R6','Group chat and members','Host can add or remove members and remove messages.',['C: message','D: any message in own group','C/D: members'],'b',''],
+  ['R7','1:1 chats','A chat with each of their seekers.',['C: message'],'p2',''],
+  ['R8','New broadcast','To own contacts: all, by tag, program or group. Text, image, PDF.',['C: broadcast','V: delivery status'],'p3','']
+ ],
+ admin:[
+  ['A1','Home','Home plus the Admin button.',[],'b','→ A2'],
+  ['A2','Admin: people','Everyone, with counters for Needs RM and RM reviews. Search and filters.',['V: all people'],'b','→ A3–A6'],
+  ['A3','Person details','Assign or transfer RM (reason required, history kept), programs (registered → attended → remove), details, mobile, role.',['C/E: RM assignment','C/E/D: participation','E: details, mobile','E: role'],'b','← A2'],
+  ['A4','Add person','One person with an optional RM. Proposed: also “add staff” by mobile so RMs skip the seeker welcome.',['C: person'],'b',''],
+  ['A5','Programs','Name, category, dates, location, online or offline.',['C: program','D: archive'],'b',''],
+  ['A6','RM reviews','Requests from RMs about numbers another RM owns.',['V: request','E: resolve'],'b','→ A3'],
+  ['A7','Launch import','In the Supabase dashboard: upload CSV, check, load.',['C: people in bulk'],'b',''],
+  ['A8','Groups, broadcasts, reports, cost panel','All groups, broadcast to everyone, RM-wise reports, media costs.',['C: broadcast to all','V: reports'],'p3','']
+ ]
+};
+for(const el of document.querySelectorAll('.flow')){
+ el.innerHTML=flows[el.dataset.role].map(([id,t,d,acts,st,nx])=>`<div class="scr"><div class="id">${id}</div><div><h3>${esc(t)} <span class="tag ${S[st][0]}">${S[st][1]}</span></h3><p>${esc(d)}</p>${acts.length?`<div class="acts">${acts.map(a=>`<span class="a${/gap/.test(a)?' d':''}">${esc(a)}</span>`).join('')}</div>`:''}</div><div class="next">${esc(nx)}</div></div>`).join('');
+}
+
+const C=s=>s?s.split('').map(ch=>`<span class="c${ch==='!'?' x':''}">${ch}</span>`).join(''):'—';
+const mx=[
+ ['Own profile (name, photo)',['VE','Delete own account: none'],['VE',''],['VE','']],
+ ['Account and role',['V','own role'],['V','own role'],['VE','anyone but themselves']],
+ ['Contact / person record',['V','own, via RM card'],['CVE!','own only; edit until joined; cannot delete'],['CVE!','delete only via account deletion']],
+ ['Mobile number',['!','cannot change own'],['C','when adding'],['E','login must be moved in Supabase']],
+ ['RM assignment',['C','once, at welcome'],['V','own contacts'],['CVE','transfer needs a reason; bulk transfer SQL only']],
+ ['Notes on a contact',['—',''],['CVD','private; no edit'],['—','readable in database, not in app']],
+ ['Tags',['—',''],['CV!','attach/detach; cannot rename or delete a tag'],['—','']],
+ ['Programs',['—',''],['V','on own contacts'],['CVD','delete = archive']],
+ ['Program participation',['—',''],['V',''],['CVED','']],
+ ['RM review request',['—',''],['C',''],['VE','resolve']],
+ ['Group',['V','groups they’re in'],['CVE','today: join code; Phase 2: settings'],['CVE','']],
+ ['Group members',['D','leave'],['CVD','in groups they host'],['CVD','any group']],
+ ['Group message',['CVD','delete own'],['CVD','own, and any in their groups'],['CVD','any']],
+ ['1:1 RM chat (Phase 2)',['CV','with own RM only'],['CV','with own contacts'],['V','']],
+ ['Broadcast (Phase 3)',['V','reply goes to 1:1'],['CV','own contacts only'],['CV','everyone']],
+ ['Launch import',['—',''],['—',''],['C','Supabase dashboard']]
+];
+document.getElementById('mx').innerHTML=mx.map(([w,...r])=>`<tr><td class="name">${esc(w)}</td>${r.map(([c,n])=>`<td>${C(c)}${n?`<small>${esc(n)}</small>`:''}</td>`).join('')}</tr>`).join('');
+
+const dec=[
+ ['1. RM first touch point','Today a new RM signs in, gets the seeker welcome, picks “not sure” and waits for Admin. Confusing for them and fills the Needs RM queue.','Admin adds staff by mobile (name, mobile, role) before they sign in; their first sign-in lands on R1.'],
+ ['2. Deleting a contact','Nobody can remove a wrong or duplicate contact in the app.','RM can delete an invited contact they added (not yet joined). Joined people: Admin deactivates.'],
+ ['3. Deleting your own account','Apple and Google require self-serve account deletion in the app.','Add “Delete my account” to Profile; messages then show “Former member”.'],
+ ['4. Seeker changes mobile','Seekers can’t change their number; Admin changes the record, login is a separate manual step.','Seeker changes it in Profile with a code to the new number; record and login move together.'],
+ ['5. Managing tags','RMs can create tags but not rename or delete them.','RM can rename and delete their own tags.'],
+ ['6. RM leaves','Bulk transfer exists only as SQL.','On A3 for an RM: “Deactivate and move all contacts to…” with a reason.'],
+ ['7. Admin and RM notes','Notes are private to the RM; Admin can’t read them in the app.','Keep private, so RMs write freely. On transfer, notes stay with the old RM.']
+];
+document.getElementById('dec').innerHTML=dec.map(([t,p,r])=>`<div class="q"><b>${esc(t)}</b><p>${esc(p)}</p><div class="rec">${esc(r)}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
