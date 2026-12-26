@@ -10,6 +10,8 @@ Store and setup details are in [ios-setup-checklist.md](ios-setup-checklist.md).
       _Until then the app uses `infinitheism_portal_login_v1` (MSG91 template `68760e83d6fc0555bd308332`)._
 - [ ] Before launch, remove the test number **9876543210** (Supabase → Authentication → Phone →
       Test Phone Numbers and OTPs).
+- [ ] Also remove the test numbers **919876500001–003** (Meera, Arjun, Kavya; see [test-users.md](test-users.md))
+      and delete those users (reset SQL in that doc).
 
 ## Apple
 - [ ] Start **Apple Developer Program / D‑U‑N‑S** enrollment soon (as an Organization) — it takes 1–2 weeks.
